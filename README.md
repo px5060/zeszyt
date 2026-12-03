@@ -30,3 +30,5 @@ Licznik setek kodów (Nr w tabeli TRÓJKA: 1 … 99, 00, 1 …) przy prawej kraw
   zakłady, cofanie i dopisywanie kodu T60 — wszystko jak w ZESZYCIE T50.
 
 Bez budowania — `index.html` jest gotowy. Ikony: `python3 make_icons.py`. Zasady pracy: `RULES.md`.
+
+- **📐 Progresje od Claude** (1.35.0) — przytrzymaj kartę: pokaż / schowaj progresje ułożone przez Claude (`progresje.json` w repo kodów). Zasady: `RULES.md`.
