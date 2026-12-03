@@ -448,3 +448,12 @@ Zapisuje reguły i ustalenia z rozmów, żeby przetrwały nowe sesje.
 ## „Usuń mecz” podciąga następne mecze (1.34.0)
 - T50 i T60: „Usuń mecz” w okienku wiersza usuwa nazwę meczu i przesuwa wszystkie następne nazwy o jeden wiersz do góry (bez pustego pola).
   Kody bez zmian; wiersze dopisków (`pos.d`) pomijane jak przy „Dalej ▶”.
+
+## 📐 Progresje od Claude (1.35.0)
+
+- Plik `progresje.json` w prywatnym repo kodów (to samo repo i klucz co ☁ Kopia w GitHub w MOJE — `moje_v1_gh`, tylko odczyt), kopia w `zeszyt_v1_progresje`.
+  Format: `{"progresje": [{id, t: "t50"|"t60", karta, nazwa: "A", kolor, cel, kroki: [{nr}…], opis, modele: [{m, zagrane: [Nr…], dalej: [Nr…]}]}]}`.
+- **Przytrzymanie karty (0,6 s)** pokazuje / chowa progresje na kartach (`zeszyt_v1_prog_on`): ramka i znaczek „A k1” w kolorze progresji,
+  brązowe ✗ = krok modelu już zagrany bez trafienia, ▶ = jego kolejny krok; pod kartą opis progresji. Przeciągnięcie palcem (przewracanie) i zwykłe
+  dotknięcie wiersza (wpis meczu) działają jak dotąd — po przytrzymaniu puszczenie palca nie otwiera wpisu.
+- ZESZYT pobiera plik przy otwarciu i po powrocie do appki (najwyżej co 2 min, po włączeniu od razu).
