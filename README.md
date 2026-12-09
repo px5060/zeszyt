@@ -31,4 +31,4 @@ Licznik setek kodów (Nr w tabeli TRÓJKA: 1 … 99, 00, 1 …) przy prawej kraw
 
 Bez budowania — `index.html` jest gotowy. Ikony: `python3 make_icons.py`. Zasady pracy: `RULES.md`.
 
-- **📐 Progresje od Claude** (1.35.0) — przytrzymaj kartę: pokaż / schowaj progresje ułożone przez Claude (`progresje.json` w repo kodów). Zasady: `RULES.md`.
+- **📐 Progresje od Claude** (1.35.0) — przytrzymaj kartę: pokaż / schowaj progresje ułożone przez Claude (`progresje.json` w repo kodów). Zasady: `RULES.md`. Od 1.36.0 także w ramce ZESZYTU w MOJE (statystyki modelu) — zapisuje się w ZESZYCIE.

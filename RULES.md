@@ -457,3 +457,6 @@ Zapisuje reguły i ustalenia z rozmów, żeby przetrwały nowe sesje.
   brązowe ✗ = krok modelu już zagrany bez trafienia, ▶ = jego kolejny krok; pod kartą opis progresji. Przeciągnięcie palcem (przewracanie) i zwykłe
   dotknięcie wiersza (wpis meczu) działają jak dotąd — po przytrzymaniu puszczenie palca nie otwiera wpisu.
 - ZESZYT pobiera plik przy otwarciu i po powrocie do appki (najwyżej co 2 min, po włączeniu od razu).
+- Od 1.36.0: przełącznik zapisuje się zawsze w pamięci telefonu — także z ramki ZESZYTU w MOJE (statystyki modelu: 📓 Zeszyt — wszystkie gry /
+  ten model, `?znacz=@` / `?podglad=`), więc przytrzymanie karty w MOJE chowa / pokazuje progresje w ZESZYCIE (i odwrotnie). Otwarty ZESZYT
+  i inne ramki przerysowują się same (zdarzenie `storage`). Wcześniej w ramce zmiana była tylko chwilowa (pamięć podglądu).
