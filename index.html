@@ -204,7 +204,8 @@ main{padding:10px 12px 40px;max-width:760px;margin:0 auto}
 .szm{display:flex;gap:6px;margin:6px 0 4px}.szm input{flex:1;min-width:0;background:var(--card);border:1px solid var(--bd);color:var(--tx);border-radius:9px;padding:9px 10px;font-size:15px;font-weight:700}
 [data-theme=day] .szm input{background:#fff}.szm button{background:#1f8a4c;border:0;color:#fff;border-radius:9px;padding:0 14px;font-weight:800;font-size:14px}
 .szi{font-size:12.5px;color:var(--mu);margin:0 2px 6px;min-height:0}.szi b{color:var(--tx)}.szi.err{color:var(--red)}
-.podglad #card{pointer-events:none}
+/* 1.36.0: w ramce karta przyjmuje tylko przytrzymanie (pokaż / schowaj progresje) — bez wpisu meczu i bez przewracania palcem */
+.podglad #card{-webkit-touch-callout:none}
 </style>
 </head>
 <body>
@@ -265,7 +266,7 @@ main{padding:10px 12px 40px;max-width:760px;margin:0 auto}
 <script src="silnik.js?v=1.29.0"></script>
 <script>
 "use strict";
-const APP_VER = '1.35.0';
+const APP_VER = '1.36.0';
 // kody wspólne z RAZEM / SZUKAJ / MOJE: baza = seed z aplikacji MOJE (ten sam adres) + kody dopisane w telefonie. ZESZYT tylko czyta.
 // Na razie tylko TRÓJKA (T50). PIKOFF (T60) ma w zeszycie inny układ — dojdzie później.
 const TABS = {
@@ -679,6 +680,9 @@ const PROGK = 'zeszyt_v1_progresje', PROGON = 'zeszyt_v1_prog_on';
 const progX = () => { try { return JSON.parse(lsGet(PROGK, '{}')) || {}; } catch (e) { return {}; } };
 const progAll = () => { const P = progX().P; return Array.isArray(P) ? P : []; };
 const progOn = () => lsGet(PROGON, '0') === '1';
+// 1.36.0 (prośba użytkownika): pokaż / schowaj progresje zapisuje się zawsze w pamięci telefonu — także z ramki w MOJE (podgląd ?znacz=@ / ?podglad=),
+// więc przytrzymanie karty w statystykach modelu w MOJE chowa progresje i w ZESZYCIE (i odwrotnie); inne otwarte karty łapią to przez 'storage'
+const progSet = on => { delete PAM[PROGON]; try { localStorage.setItem(PROGON, on ? '1' : '0'); } catch (e) { lsSet(PROGON, on ? '1' : '0'); } };
 async function progPobierz(force) {
   if (PODGLAD || ZNACZKI) return;
   let c = {}; try { c = JSON.parse(lsGet('moje_v1_gh', 'null')) || {}; } catch (e) {}
@@ -945,12 +949,12 @@ $('addB').onclick = () => addCodeSheet();
   const lpStop = () => { if (lpC) clearTimeout(lpC.t); lpC = null; };
   st.addEventListener('pointerdown', e => { lpStop(); lpSk = false; if (FL || (e.pointerType === 'mouse' && e.button)) return;
     lpC = { x: e.clientX, y: e.clientY, t: setTimeout(() => { lpC = null; lpSk = true; d = null;
-      const on = !progOn(); lsSet(PROGON, on ? '1' : '0'); try { navigator.vibrate && navigator.vibrate(25); } catch (er) {}
+      const on = !progOn(); progSet(on); try { navigator.vibrate && navigator.vibrate(25); } catch (er) {}
       render(); if (on) progPobierz(true); }, 600) }; });
   st.addEventListener('pointermove', e => { if (lpC && Math.hypot(e.clientX - lpC.x, e.clientY - lpC.y) > 10) lpStop(); });
   ['pointerup', 'pointercancel'].forEach(ev => st.addEventListener(ev, lpStop));
   st.addEventListener('contextmenu', e => e.preventDefault());   // przeciąganie palcem (i myszką): karta przewraca się za palcem
-  st.addEventListener('pointerdown', e => { if (FL || (e.pointerType === 'mouse' && e.button)) return; d = { id: e.pointerId, x: e.clientX, y: e.clientY, on: false, p: 0, v: 0, x1: e.clientX, t1: e.timeStamp }; });
+  st.addEventListener('pointerdown', e => { if (PODGLAD || FL || (e.pointerType === 'mouse' && e.button)) return; d = { id: e.pointerId, x: e.clientX, y: e.clientY, on: false, p: 0, v: 0, x1: e.clientX, t1: e.timeStamp }; });
   st.addEventListener('pointermove', e => {
     if (!d || e.pointerId !== d.id) return;
     const dx = e.clientX - d.x, dy = e.clientY - d.y;
@@ -967,7 +971,7 @@ $('addB').onclick = () => addCodeSheet();
     const v = e.timeStamp - dd.t1 < 90 ? -FL.dir * dd.v : 0;   // szybkie machnięcie też przewraca (tylko gdy palec był w ruchu)
     flipEnd(dd.p, !cancel && (dd.p > .35 || v > .45)); };
   st.addEventListener('pointerup', e => up(e)); st.addEventListener('pointercancel', e => up(e, true));
-  st.addEventListener('click', e => { if (lpSk) { lpSk = false; return; } if (FL || Date.now() - noClick < 400) return; const r = e.target.closest('.r'); if (!r || !+r.dataset.nr || r.classList.contains('off')) return;
+  st.addEventListener('click', e => { if (lpSk) { lpSk = false; return; } if (PODGLAD || FL || Date.now() - noClick < 400) return; const r = e.target.closest('.r'); if (!r || !+r.dataset.nr || r.classList.contains('off')) return;
     if (+r.dataset.nr === S.codes[S.t].length + 1) addCodeSheet(); else editRow(+r.dataset.nr); });
 }
 document.addEventListener('keydown', e => { if (document.querySelector('.ov')) return; if (e.key === 'ArrowLeft') flipTo(S.card[S.t] - 1); if (e.key === 'ArrowRight') flipTo(S.card[S.t] + 1); });
@@ -981,7 +985,7 @@ $('szB').onclick = znajdzModel;   // 🔎 znajdź model po wpisaniu
 $('szIn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('szIn').blur(); znajdzModel(); } });
 // kody wpisane w innej aplikacji (RAZEM, SZUKAJ, MOJE) — odśwież po powrocie do ZESZYTU
 const refresh = () => { let ch = false; for (const t in TABS) ch = readCodes(t) || ch; if (ch) render(); };
-window.addEventListener('storage', e => { if (!e.key || Object.values(TABS).some(T => T.key === e.key) || e.key.startsWith('zeszyt_v1_poprawki_')) refresh(); });
+window.addEventListener('storage', e => { if (!e.key || Object.values(TABS).some(T => T.key === e.key) || e.key.startsWith('zeszyt_v1_poprawki_')) refresh(); if (e.key === PROGON && !ZNACZKI) { delete PAM[PROGON]; render(); } });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
 window.addEventListener('focus', refresh);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) progPobierz(); });
