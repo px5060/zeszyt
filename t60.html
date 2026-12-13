@@ -89,6 +89,7 @@ main{padding:10px 12px 40px;max-width:760px;margin:0 auto}
 .mods.ml{border-color:#a8423a}.mods.ml .mh .ar{color:#e0483e}
 .mods .mi{display:flex;align-items:center;gap:9px;padding:9px 10px;border-top:1px solid var(--bd);cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.mods .mi.pan{background:#c97a4526}
 .mods .mi.sel{background:#1f8a4c22;box-shadow:inset 4px 0 0 #1f8a4c}
+.mods .mi.fio{background:rgba(165,96,216,.16);box-shadow:inset 0 0 0 2px #a560d8}.mods .mi.fio.sel{box-shadow:inset 4px 0 0 #1f8a4c,inset 0 0 0 2px #a560d8}.mods .mi .fiot{color:#a560d8}
 .mods .mi .sq{flex:none;width:13px;height:13px;border-radius:3px;background:#f2c230;box-shadow:0 0 0 1px #0007}.mods .mi .sq.g{animation:sqB .5s steps(1) infinite}
 .mods .mi .mn{min-width:0;line-height:1.2}.mods .mi .mn b{font-size:15.5px}.mods .mi .mn small{display:block;color:var(--mu);font-size:11.5px}
 .mods .mi .ms{margin-left:auto;flex:0 1 auto;max-width:48%;text-align:right;font-size:12.5px;line-height:1.5}.mods .mi .mn{flex:1 1 auto}
@@ -272,7 +273,7 @@ main{padding:10px 12px 40px;max-width:760px;margin:0 auto}
 <script src="silnik60.js?v=1.29.0"></script>
 <script>
 "use strict";
-const APP_VER = '1.36.0';
+const APP_VER = '1.37.0';
 // kody wspólne z RAZEM / SZUKAJ / MOJE: baza = seed z aplikacji MOJE (ten sam adres) + kody dopisane w telefonie. ZESZYT tylko czyta.
 // ZESZYT T60 (od 1.11.0): ta sama strona co ZESZYT T50, tylko tabela T60 — strony po 30 wierszy (3 × 10), silnik w silnik60.js.
 // Własne dane T60 pod osobnymi kluczami zeszyt_…60 / zeszyt_v1_notes_t60 (modele te same co w SZUKAJ T60: zeszyt_v1_modele60).
@@ -509,6 +510,7 @@ function ocModelu(M) {   // najnowsza ocena tego modelu albo null
       const p = _ocM.get(o.id); if (!p || String(o.data || '') >= String(p.data || '')) _ocM.set(o.id, o); } }
   return _ocM.get(ocId(M)) || null;
 }
+const ocFio = M => { const o = ocModelu(M); return !!(o && o.fiolet); };   // 1.37.0: model wskazany przez Claude (🟣 w MOJE → OCENY) — fioletowa ramka i nazwa
 const ocTag = M => { const o = ocModelu(M); return o ? `<span class="clt" style="color:${OCW[o.werdykt]}" title="ocena Claude — decyzja w MOJE → OCENY">🔍 ${esc(o.werdykt)}</span>` : ''; };
 function ocPanel(M) {   // w opisie modelu: werdykt, krótko i „Cała ocena” (sekcje) — bez przycisków
   const o = ocModelu(M); if (!o) return '';
@@ -569,7 +571,7 @@ function modLista(l) {   // lista „Modele” / „Modele LOST” pod kartą: z
     for (const M of ML) {
       const on = sel.includes(M.id), T = R(M.id).teraz;
       const lo = modLost(R(M.id));   // po LOST-cie (od LOST-u bez WIN) — biało-czerwona ramka jak w MOJE
-      h += `<div class="mi${on ? ' sel' : ''}${lo ? ' lost' : ''}${S.panel === M.id ? ' pan' : ''}" data-act="sel" data-id="${M.id}"><i class="sq${modGraj(R(M.id)) ? ' g' : ''}"></i><span class="mn"><b>${M.nazwa}</b>${ocTag(M)}<small>${lo ? '<span class="lo">po LOST · </span>' : ''}${modDop(M)}</small></span>`
+      h += `<div class="mi${on ? ' sel' : ''}${lo ? ' lost' : ''}${S.panel === M.id ? ' pan' : ''}${ocFio(M) ? ' fio' : ''}" data-act="sel" data-id="${M.id}"><i class="sq${modGraj(R(M.id)) ? ' g' : ''}"></i><span class="mn"><b${ocFio(M) ? ' class="fiot" title="wskazany przez Claude (🟣 w MOJE → OCENY)"' : ''}>${ocFio(M) ? '🟣 ' : ''}${M.nazwa}</b>${ocTag(M)}<small>${lo ? '<span class="lo">po LOST · </span>' : ''}${modDop(M)}</small></span>`
         + `<span class="ms">${modTeraz(R(M.id), true)}</span><a class="del" data-act="szuk" href="modele/t60.html?m=${modKod(M)}${l ? '&l=1' : ''}" title="ten model w SZUKAJ W ZESZYCIE">🔎</a><button class="del" data-act="del" data-id="${M.id}" title="usuń model">🗑</button></div>`;
       if (S.panel === M.id) h += modPanel(R(M.id));   // opis z zakładem, Statystykami i Prześledź — po przytrzymaniu modelu
     }
