@@ -460,3 +460,12 @@ Zapisuje reguły i ustalenia z rozmów, żeby przetrwały nowe sesje.
 - Od 1.36.0: przełącznik zapisuje się zawsze w pamięci telefonu — także z ramki ZESZYTU w MOJE (statystyki modelu: 📓 Zeszyt — wszystkie gry /
   ten model, `?znacz=@` / `?podglad=`), więc przytrzymanie karty w MOJE chowa / pokazuje progresje w ZESZYCIE (i odwrotnie). Otwarty ZESZYT
   i inne ramki przerysowują się same (zdarzenie `storage`). Wcześniej w ramce zmiana była tylko chwilowa (pamięć podglądu).
+
+## „Dodaj mecz przed / po” (1.38.0)
+- Prośba użytkownika: przy dopisywaniu meczów (T50 i T60) dotknięcie wpisanego meczu ma dawać „dodaj mecz przed” i „dodaj mecz po”.
+- Okienko wiersza z wpisanym meczem ma dwa przyciski: **⤒ Dodaj mecz przed** (pusty wiersz w tym Nr) i **⤓ Dodaj mecz po** (pusty wiersz w następnym
+  Nr). Ten mecz (albo następny) i wszystkie dalsze nazwy zjeżdżają o jeden wiersz w dół; puste wiersze między meczami jadą razem z nimi (odstępy zostają).
+  Wiersze jak przy „Dalej ▶” / „Usuń mecz” — dopiski (`pos.d`) pomijane; za ostatnią kartą księgi — kolejny Nr. Kody bez zmian.
+- To, co wpisane w polu, zostaje najpierw zapisane przy tym meczu (poprawka kodu — z pytaniem „Zmienić kod …?”, jak przy „Zapisz”).
+- Potem od razu okienko pustego wiersza z dopiskiem „Wstawiony pusty wiersz …”: wpisz nazwę i „Zapisz” / „Dalej ▶”. Cofnięcie: „Usuń mecz” w tym wierszu
+  (usuwa i podciąga dalsze mecze — stan jak przed wstawieniem). Przy pustym wierszu przycisków nie ma.

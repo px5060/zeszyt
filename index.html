@@ -169,7 +169,7 @@ main{padding:10px 12px 40px;max-width:760px;margin:0 auto}
 .sheet input{width:100%;background:var(--card);border:1px solid var(--bd);color:var(--tx);border-radius:9px;padding:10px;font-size:17px}
 [data-theme=day] .sheet input{background:#fff}
 .sheet .bb{display:flex;gap:8px;margin-top:10px}.sheet .bb button{flex:1;background:var(--card);border:1px solid var(--bd);color:var(--tx);border-radius:9px;padding:10px;font-size:15px;font-weight:700}
-.sheet .bb button.pri{background:var(--or);border-color:var(--or);color:#fff}
+.sheet .bb button.pri{background:var(--or);border-color:var(--or);color:#fff}.sheet .bb.wm button{font-size:13.5px;font-weight:600;padding:8px 6px}
 .sheet #ntIn{text-transform:uppercase}
 .tools{display:flex;gap:6px;margin-bottom:6px}
 .tools input{width:92px;flex:none;background:var(--card);border:1px solid var(--bd);color:var(--tx);border-radius:9px;padding:8px;font-size:16px}
@@ -267,7 +267,7 @@ main{padding:10px 12px 40px;max-width:760px;margin:0 auto}
 <script src="silnik.js?v=1.29.0"></script>
 <script>
 "use strict";
-const APP_VER = '1.37.0';
+const APP_VER = '1.38.0';
 // kody wspólne z RAZEM / SZUKAJ / MOJE: baza = seed z aplikacji MOJE (ten sam adres) + kody dopisane w telefonie. ZESZYT tylko czyta.
 // Na razie tylko TRÓJKA (T50). PIKOFF (T60) ma w zeszycie inny układ — dojdzie później.
 const TABS = {
@@ -855,7 +855,7 @@ function go(k) { const L = lastCard(S.t); k = Math.min(Math.max(0, k), L + 1); S
 // notatka przy wierszu (mecz, uwaga) — zapis tylko w zeszyt_v1_notes_t50, klucz = Nr kodu (od 1)
 const putNotes = (t, m) => { const a = jget(K.notes(t)); for (const nr in m) { const v = String(m[nr] || '').trim().toUpperCase().slice(0, 40); if (v) a[nr] = v; else delete a[nr]; } if (!lsSet(K.notes(t), JSON.stringify(a))) alert('BŁĄD zapisu pamięci telefonu!'); };
 const nextNr = (t, nr) => { const P = S.book[t].pos; let x = nr + 1; while (P[x] && P[x].d) x++; return P[x] ? x : 0; };   // następny wiersz (bez dopisków)
-function editRow(nr) {
+function editRow(nr, info) {   // info: dopisek pod polem (1.38.0: po „Dodaj mecz przed / po”)
   const t = S.t, w = S.book[t].pos[nr], notes = jget(K.notes(t)), c = S.codes[t], cd = c[nr - 1];
   const row = S.book[t].cards[w.k].parts[w.p][w.r - 1], dop = [...row.pre, ...row.dop].filter(x => x <= c.length);
   const ov = document.createElement('div'); ov.className = 'ov';
@@ -865,6 +865,7 @@ function editRow(nr) {
     ${cd ? `<div class="s">Poprawka kodu — dotknij znaku: ${KTX}</div><div class="kod">${v.map((d, i) => `<button data-i="${i}" class="${d ? 'on' : ''}">${mark(String(d))}</button>`).join('')}<b id="kdV">${cd}</b></div>
       ${zBazy ? '<div class="s2">To kod z bazy MOJE — poprawka będzie w ZESZYCIE i SZUKAJ W ZESZYCIE (MOJE i RAZEM zostaną przy starym kodzie).</div>' : ''}` : ''}
     <input id="ntIn" maxlength="40" autocapitalize="characters" autocomplete="off" placeholder="np. PAO-RAD" value="${esc(notes[nr] || '')}">
+    ${notes[nr] ? `<div class="bb wm"><button id="ntPrz">⤒ Dodaj mecz przed</button><button id="ntPo">⤓ Dodaj mecz po</button></div>` : ''}${info ? `<div class="s2">${info}</div>` : ''}
     <div class="bb"><button id="ntDel">Usuń mecz</button><button id="ntOk">Zapisz</button><button id="ntGo" class="pri">Dalej ▶</button></div></div>`;
   document.body.appendChild(ov);
   if (cd) ov.querySelectorAll('.kod button').forEach(b => b.onclick = () => {
@@ -886,6 +887,21 @@ function editRow(nr) {
     if (!lsSet(K.notes(t), JSON.stringify(a))) alert('BŁĄD zapisu pamięci telefonu!');
     close(); render();
   };
+  const wstaw = s => {   // „Dodaj mecz przed / po” (1.38.0): pusty wiersz na mecz w Nr s — ten i następne mecze zjeżdżają o jeden wiersz w dół (kody bez zmian)
+    const nowy = v ? v.join('') : cd;
+    if (cd && nowy !== cd) { if (!confirm(`Zmienić kod Nr ${fmt(nr)}: ${cd} → ${nowy}?`)) return; if (!zmienKod(t, nr, nowy)) return; }
+    putNotes(t, { [nr]: inp.value });   // to, co wpisane w polu, zostaje przy tym meczu
+    const a = jget(K.notes(t)), max = Math.max(0, ...Object.keys(a).map(Number).filter(y => y > 0)), ch = [s];
+    while (ch[ch.length - 1] <= max) { const y = ch[ch.length - 1]; ch.push(nextNr(t, y) || y + 1); }   // wiersze jak przy „Dalej ▶” (bez dopisków); za ostatnią kartą — kolejny Nr
+    for (let i = ch.length - 2; i >= 0; i--) { if (a[ch[i]]) a[ch[i + 1]] = a[ch[i]]; else delete a[ch[i + 1]]; }
+    delete a[s];
+    if (!lsSet(K.notes(t), JSON.stringify(a))) { alert('BŁĄD zapisu pamięci telefonu!'); return; }
+    close(); const w2 = S.book[t].pos[s], k2 = w2 ? w2.k : S.card[t];
+    if (k2 !== S.card[t]) go(k2); else render();
+    if (w2) editRow(s, `Wstawiony pusty wiersz Nr ${fmt(s)} — mecze od tego miejsca zjechały o jeden wiersz w dół. Wpisz nazwę i „Zapisz” albo „Dalej ▶”. Cofnięcie: „Usuń mecz”.`);
+  };
+  if ($('ntPrz')) $('ntPrz').onclick = () => wstaw(nr);
+  if ($('ntPo')) $('ntPo').onclick = () => wstaw(nextNr(t, nr) || nr + 1);
   $('ntOk').onclick = () => save(inp.value);
   $('ntGo').onclick = () => save(inp.value, true);
   inp.onkeydown = e => { if (e.key === 'Enter') save(inp.value, true); if (e.key === 'Escape') close(); };
