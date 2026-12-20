@@ -10,7 +10,7 @@ Licznik setek kodów (Nr w tabeli TRÓJKA: 1 … 99, 00, 1 …) przy prawej kraw
 - Kody czytane ze wspólnej pamięci telefonu (ten sam adres px5060.github.io), te same co w RAZEM / SZUKAJ / MOJE:
   baza `seed_t50.txt` z aplikacji MOJE (`/moje/…`) + kody dopisane w telefonie (`t50razem_v1_added`).
 - ＋ Dopisz kod (− / +) → kod trafia do wszystkich aplikacji; „nr karty” + Idź → przejście do karty.
-- Dotknięcie wiersza → mecz (skróty drużyn, np. PAO-RAD); Enter = następny wiersz. Własne dane ZESZYTU tylko pod kluczami `zeszyt_…`.
+- Dotknięcie wiersza → mecz (skróty drużyn, np. PAO-RAD); Enter = następny wiersz. Przy wpisanym meczu: „⤒ Dodaj mecz przed” / „⤓ Dodaj mecz po” — wstawia pusty wiersz, dalsze mecze zjeżdżają o jeden w dół (1.38.0); „Usuń mecz” — podciąga je do góry. Własne dane ZESZYTU tylko pod kluczami `zeszyt_…`.
 - Kartka zawsze w kolorach zeszytu (biała, niebieska kratka, czarny tusz, czerwone linie).
 - Na górze pasek przycisków do pozostałych aplikacji (jak w MOJE) + ZESZYT.
 - **Modele** (lista nad kartą, rozwijana): dotknij modelu — jego wiersze na kartach, przytrzymaj — opis z zakładem, Statystykami i Prześledź (fioletowy start, czerwone kroki
