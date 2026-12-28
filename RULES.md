@@ -469,3 +469,23 @@ Zapisuje reguły i ustalenia z rozmów, żeby przetrwały nowe sesje.
 - To, co wpisane w polu, zostaje najpierw zapisane przy tym meczu (poprawka kodu — z pytaniem „Zmienić kod …?”, jak przy „Zapisz”).
 - Potem od razu okienko pustego wiersza z dopiskiem „Wstawiony pusty wiersz …”: wpisz nazwę i „Zapisz” / „Dalej ▶”. Cofnięcie: „Usuń mecz” w tym wierszu
   (usuwa i podciąga dalsze mecze — stan jak przed wstawieniem). Przy pustym wierszu przycisków nie ma.
+
+## Sekcje modeli jak TERAZ w MOJE (1.39.0) — ZESZYT T50 i T60
+- Prośba użytkownika: w ZESZYCIE na wzór MOJE zakładki GRAJ TERAZ, ZA CHWILĘ, CZEKAJĄ, PO LOST i MOJE MODELE; modele na pierwszym kroku zostają w CZEKAJĄ.
+- Pod kartą (pod „🔎 Pokaż”) zamiast list „Modele” / „Modele LOST” są sekcje (funkcja `modSekcje`, model → sekcja: `secM`):
+  - **🟧 GRAJ TERAZ · Nr n+1** — zawsze widoczna; model w grze, krok **od 2. do limitu** na następnym wierszu (`modW2` i `zaW = 1`); w nagłówku „razem X zł”.
+    Pusta — „żaden model nie gra od 2. kroku” (+ ile modeli ma 1. krok na tym wierszu — są w CZEKAJĄ).
+  - **🟨 ZA CHWILĘ** — TRIGGER już był, krok od 2. do limitu za 2 i więcej wierszy (od najbliższego).
+  - **🟦 CZEKAJĄ** — „1. krok · 8 zł · TRIGGER był” (model w grze na 1. kroku — **zostaje tu, także gdy gra na następnym wierszu**) i „czekają na TRIGGER” (bez gry).
+  - **🟥 PO LOST** — dawna lista „Modele LOST” (`listaM`: po LOST-cie do pierwszego WIN i przeniesione z SZUKAJ → 🔻 LOST); najpierw grające (teraz, za 2, 3…),
+    potem 1. krok i reszta (za limitem — „po BUST”). W nagłówku znaczki: żółty = za ile wierszy grają (2, 3), pomarańczowy = ile gra teraz.
+  - **📊 MOJE MODELE · T50 / T60** — tabela jak w MOJE: wiersz = model, kratki k1…k(limit): ✗ przegrany krok, obecny krok **T** (gra teraz), **H₂** (za chwilę,
+    za ile wierszy), **C** (czeka: bez gry albo 1. krok); za limitem — ✗ do limitu i **LOST**. Pod nazwą: K, ile gier, ile LOST. Modele PO LOST pod paskiem
+    „🟥 PO LOST” z czerwonym tłem nazwy; 🟣 model — fioletowa ramka. Dotknięcie wiersza — 📊 Statystyki modelu.
+  - Na dole: „🔎 Dodaj model ▶” i „🔻 Dodaj LOST ▶” (SZUKAJ W Z / zakładka LOST).
+- Wiersz modelu jak dawniej: dotknięcie — na kartach / zdejmij (kilka naraz), przytrzymanie — opis (zakład, 📊, 🔍 Prześledź), 🔎, 🗑. Stan przy modelu:
+  GRAJ k4 · 32 zł (miga) / za 4 w. k4 · Nr … / 1. KROK (Nr … albo za N w.) / CZEKAJ (niebieskie) / po BUST. Kwadracik miga tylko przy GRAJ (od 2. kroku).
+- Każda sekcja się zwija („Zwiń” / „Rozwiń”); stan w `zeszyt_v1_sekcje` (T60: `zeszyt_v1_sekcje60`), domyślnie rozwinięte GRAJ TERAZ, ZA CHWILĘ i PO LOST,
+  zwinięte CZEKAJĄ i tabela. **Oznaczenia na kartach** — tylko wybrane modele z rozwiniętych sekcji (jak dawniej zwinięta lista). Pokazanie modelu z wyszukiwarki,
+  Statystyk, zakładu albo linku `?m=` rozwija jego sekcję (`otwDla` → `S.otwId` → `render`). Stare klucze `zeszyt_v1_modele…_otw` nie są już używane.
+- Znaczki na przełączniku T50 / T60 liczą modele od 2. kroku (1. krok — CZEKAJĄ), tak jak GRAJ TERAZ / ZA CHWILĘ.

@@ -13,10 +13,11 @@ Licznik setek kodów (Nr w tabeli TRÓJKA: 1 … 99, 00, 1 …) przy prawej kraw
 - Dotknięcie wiersza → mecz (skróty drużyn, np. PAO-RAD); Enter = następny wiersz. Przy wpisanym meczu: „⤒ Dodaj mecz przed” / „⤓ Dodaj mecz po” — wstawia pusty wiersz, dalsze mecze zjeżdżają o jeden w dół (1.38.0); „Usuń mecz” — podciąga je do góry. Własne dane ZESZYTU tylko pod kluczami `zeszyt_…`.
 - Kartka zawsze w kolorach zeszytu (biała, niebieska kratka, czarny tusz, czerwone linie).
 - Na górze pasek przycisków do pozostałych aplikacji (jak w MOJE) + ZESZYT.
-- **Modele** (lista nad kartą, rozwijana): dotknij modelu — jego wiersze na kartach, przytrzymaj — opis z zakładem, Statystykami i Prześledź (fioletowy start, czerwone kroki
+- **Modele pod kartą w sekcjach jak w MOJE** (1.39.0): 🟧 GRAJ TERAZ (krok od 2. na następnym wierszu), 🟨 ZA CHWILĘ, 🟦 CZEKAJĄ (bez gry i modele na 1. kroku),
+  🟥 PO LOST i 📊 MOJE MODELE (tabela kroków k1…k10: ✗ / T / H / C / LOST; dotknięcie — Statystyki); każda sekcja zwijana. Dotknij modelu — jego wiersze na kartach, przytrzymaj — opis z zakładem, Statystykami i Prześledź (fioletowy start, czerwone kroki
   z numerami, zielony WIN, kolejne kroki do limitu w pomarańczowych ramkach) i opis, co się dzieje; można wybrać kilka modeli naraz —
-  wspólny wiersz ma „×2”; w grze oznaczenia tylko do limitu (w Prześledź także kroki po limicie, szare, do „LOST”); „🔍 Prześledź” — wszystkie gry na całym zeszycie; „Zwiń” — oznaczenia znikają.
-  Modele dodaje się z SZUKAJ W ZESZYCIE (link na dole listy); nazwa modelu ta sama w obu miejscach. Kwadracik żółty = czekaj, miga = graj.
+  wspólny wiersz ma „×2”; w grze oznaczenia tylko do limitu (w Prześledź także kroki po limicie, szare, do „LOST”); „🔍 Prześledź” — wszystkie gry na całym zeszycie; zwinięta sekcja — oznaczenia jej modeli znikają.
+  Modele dodaje się z SZUKAJ W ZESZYCIE („🔎 Dodaj model ▶” na dole); nazwa modelu ta sama w obu miejscach. Kwadracik żółty = czekaj, miga = graj (od 2. kroku).
   Model oceniony przez Claude ma znaczek **🔍 GRAĆ / OBSERWUJ / NIE GRAĆ**, w opisie — „Cała ocena” (tylko do odczytu; decyzja w MOJE → 🔍 OCENY).
 - **🔎 SZUKAJ W ZESZYCIE** (`/zeszyt/modele/`, na pasku „🔎 SZUKAJ W Z”): wyszukiwarka modeli — sam ustawiasz: gramy na (X+X / +XX / XX+), start (po 1 / 2 pustych,
   od razu), warunek, grę do kroku, ile gier co najmniej i ile BUST najwyżej; stan: GRAJ teraz (krok w następnym wierszu), CZEKAJ na grę (kolejny krok za kilka wierszy),
