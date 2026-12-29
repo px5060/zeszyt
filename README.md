@@ -14,7 +14,7 @@ Licznik setek kodów (Nr w tabeli TRÓJKA: 1 … 99, 00, 1 …) przy prawej kraw
 - Kartka zawsze w kolorach zeszytu (biała, niebieska kratka, czarny tusz, czerwone linie).
 - Na górze pasek przycisków do pozostałych aplikacji (jak w MOJE) + ZESZYT.
 - **Modele pod kartą w sekcjach jak w MOJE** (1.39.0): 🟧 GRAJ TERAZ (krok od 2. na następnym wierszu), 🟨 ZA CHWILĘ, 🟦 CZEKAJĄ (bez gry i modele na 1. kroku),
-  🟥 PO LOST i 📊 MOJE MODELE (tabela kroków k1…k10: ✗ / T / H / C / LOST; dotknięcie — Statystyki); każda sekcja zwijana. Dotknij modelu — jego wiersze na kartach, przytrzymaj — opis z zakładem, Statystykami i Prześledź (fioletowy start, czerwone kroki
+  🟥 PO LOST i 📊 MOJE MODELE (tabela kroków k1…k10: ✗ / T / H / C / LOST; 💰 zakład — kratka kroku w obwódce, 1.39.1; dotknięcie — Statystyki); każda sekcja zwijana. Dotknij modelu — jego wiersze na kartach, przytrzymaj — opis z zakładem, Statystykami i Prześledź (fioletowy start, czerwone kroki
   z numerami, zielony WIN, kolejne kroki do limitu w pomarańczowych ramkach) i opis, co się dzieje; można wybrać kilka modeli naraz —
   wspólny wiersz ma „×2”; w grze oznaczenia tylko do limitu (w Prześledź także kroki po limicie, szare, do „LOST”); „🔍 Prześledź” — wszystkie gry na całym zeszycie; zwinięta sekcja — oznaczenia jej modeli znikają.
   Modele dodaje się z SZUKAJ W ZESZYCIE („🔎 Dodaj model ▶” na dole); nazwa modelu ta sama w obu miejscach. Kwadracik żółty = czekaj, miga = graj (od 2. kroku).
