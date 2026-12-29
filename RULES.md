@@ -489,3 +489,10 @@ Zapisuje reguły i ustalenia z rozmów, żeby przetrwały nowe sesje.
   zwinięte CZEKAJĄ i tabela. **Oznaczenia na kartach** — tylko wybrane modele z rozwiniętych sekcji (jak dawniej zwinięta lista). Pokazanie modelu z wyszukiwarki,
   Statystyk, zakładu albo linku `?m=` rozwija jego sekcję (`otwDla` → `S.otwId` → `render`). Stare klucze `zeszyt_v1_modele…_otw` nie są już używane.
 - Znaczki na przełączniku T50 / T60 liczą modele od 2. kroku (1. krok — CZEKAJĄ), tak jak GRAJ TERAZ / ZA CHWILĘ.
+
+## 💰 Zakład w tabeli MOJE MODELE — kratka w obwódce (1.39.1) — ZESZYT T50 i T60
+- Prośba użytkownika: po dodaniu zakładu na modelu w tabeli 📊 MOJE MODELE ma być obwódka wokół zagranego kafelka, tak jak w MOJE.
+- Zakład (`zeszyt_v1_zaklady` / `zeszyt_v1_zaklady60`) na wierszu gry w toku tego modelu → kratka tego kroku w **białej obwódce** (motyw dzienny — ciemnej),
+  jak zakład poza Skarbkiem w MOJE: obecny krok (T / H / C) albo wcześniejszy, przegrany ✗ (też ✗ do limitu przy „po BUST”). Opis po najechaniu: „💰 zakład: Nr · k · zł”.
+- Krok liczony z wiersza zakładu (`pos[nr]` → klucz wiersza → krok gry z `otw.pol` i `teraz.rs`, bieżący — `teraz`), nie z wpisanego „k”. Gra skończona (WIN)
+  — obwódki znikają razem z nią (nowa gra od k1). Legenda pod tabelą: „T ✗ w obwódce — 💰 zakład na tym kroku”. Klasa kratki `zt` (`zb` zajęte przez kafelki 💰 Zakłady).
