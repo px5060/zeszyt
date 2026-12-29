@@ -496,3 +496,8 @@ Zapisuje reguły i ustalenia z rozmów, żeby przetrwały nowe sesje.
   jak zakład poza Skarbkiem w MOJE: obecny krok (T / H / C) albo wcześniejszy, przegrany ✗ (też ✗ do limitu przy „po BUST”). Opis po najechaniu: „💰 zakład: Nr · k · zł”.
 - Krok liczony z wiersza zakładu (`pos[nr]` → klucz wiersza → krok gry z `otw.pol` i `teraz.rs`, bieżący — `teraz`), nie z wpisanego „k”. Gra skończona (WIN)
   — obwódki znikają razem z nią (nowa gra od k1). Legenda pod tabelą: „T ✗ w obwódce — 💰 zakład na tym kroku”. Klasa kratki `zt` (`zb` zajęte przez kafelki 💰 Zakłady).
+
+## Po LOST-cie w tabeli: obwódka zamiast tła (1.39.2) — ZESZYT T50 i T60
+- Prośba użytkownika: czerwone tło tylko dla modeli 🔴 (czerwonych — wskazanych przez Claude: po LOST-cie, wygrana do k5; MOJE 1.82.3), reszta modeli po LOST-cie
+  — sama czerwona obwódka. W ZESZYCIE modeli 🔴 nie ma (wyszukiwanie czerwonych liczy pule S / S+ / LOST), więc w tabeli 📊 MOJE MODELE nazwa modelu PO LOST
+  ma tylko czerwoną obwódkę (bez tła); legenda „czerwona obwódka — po LOST”. Wiersze w sekcji 🟥 PO LOST — biało-czerwona ramka jak dotąd.
