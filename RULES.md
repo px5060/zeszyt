@@ -518,3 +518,8 @@ Zapisuje reguły i ustalenia z rozmów, żeby przetrwały nowe sesje.
 - Prośba użytkownika (MOJE 1.82.4): czerwone tło tylko modele czerwone (po LOST-cie, najwięcej wygranych k1–k5), pozostałe po LOST-cie — bez tła, z biało-czerwoną
   ramką. W ZESZYCIE modeli czerwonych nie ma, więc nazwa modelu PO LOST w tabeli 📊 MOJE MODELE ma biało-czerwoną ramkę (jak wiersze w sekcji 🟥 PO LOST)
   zamiast czerwonej obwódki z 1.39.2; legenda „biało-czerwona ramka — po LOST”.
+
+## Po LOST-cie w tabeli: cienki czerwony pasek (1.39.5) — ZESZYT T50 i T60
+- Jak MOJE 1.82.5 (prośba użytkownika — jedno oznaczenie LOST): w tabeli 📊 MOJE MODELE nazwa modelu PO LOST ma **cienki czerwony pasek po lewej**
+  (`inset 4px 0 0 #c0392b`, jak tabele w MOJE) zamiast biało-czerwonej ramki z 1.39.4; legenda „czerwony pasek — po LOST”. Wiersze w sekcji 🟥 PO LOST mają nadal
+  biało-czerwoną ramkę (jak karty w zakładce LOST w MOJE). Czerwonego tła (modele czerwone w MOJE) w ZESZYCIE nie ma.
