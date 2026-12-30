@@ -501,3 +501,15 @@ Zapisuje reguły i ustalenia z rozmów, żeby przetrwały nowe sesje.
 - Prośba użytkownika: czerwone tło tylko dla modeli 🔴 (czerwonych — wskazanych przez Claude: po LOST-cie, wygrana do k5; MOJE 1.82.3), reszta modeli po LOST-cie
   — sama czerwona obwódka. W ZESZYCIE modeli 🔴 nie ma (wyszukiwanie czerwonych liczy pule S / S+ / LOST), więc w tabeli 📊 MOJE MODELE nazwa modelu PO LOST
   ma tylko czerwoną obwódkę (bez tła); legenda „czerwona obwódka — po LOST”. Wiersze w sekcji 🟥 PO LOST — biało-czerwona ramka jak dotąd.
+
+## Zakłady: „Dalej” tylko w grze tego zakładu (1.39.3) — ZESZYT T50 i T60
+- Zgłoszenie użytkownika (screen 💰 Zakłady): przy starych przegranych zakładach (07.12, 12.12) było „➡ Dalej: OD 1. KROKU … Postaw kolejny krok — k1” z kwotą 1 zł
+  i „CZEKAJ na pustą trójkę …” przy modelach usuniętych z listy. Przyczyna: `zakDalej` pokazywał stan modelu **teraz** (nowa gra po tygodniach), a kwota
+  liczona proporcją od stawki zakładu (32 zł na k7 → k1 = 1 zł).
+- Teraz (jak MOJE → ZAKŁADY → 📓 ZESZYT): dla ostatniego przegranego zakładu modelu szukam **gry, w której był zakład** (pierwsza gra skończona po Nr zakładu,
+  zaczęta przed nim; albo gra w toku zaczęta przed nim):
+  - gra skończona — tylko wynik: **✅ WIN kN · Nr** albo **✖ LOST k(limit) · Nr** (za limitem do WIN kN, Nr); bez formularza, „Kolejnego kroku nie ma”;
+  - gra w toku za limitem — „✖ LOST … gra za limitem, kolejnego kroku nie ma”; zakład poza grą modelu — „model nie zagrał w tej grze”;
+  - gra w toku do limitu — „➡ Dalej” z formularzem jak dotąd (Nr, krok, kwota ×2 jak progresja od Twojej stawki);
+  - model usunięty z listy — dopisek „🗑 model usunięty z listy” i bez formularza.
+- Nowa gra modelu = nowy zakład (przytrzymaj model → 💰 Zapisz zakład albo MOJE → ZAKŁADY → 📓 ZESZYT).

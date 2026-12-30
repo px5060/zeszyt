@@ -140,7 +140,7 @@ table.mt td.s.zt,.mtl .s.zt{outline:2px solid #fff;outline-offset:0}[data-theme=
 .zgw summary{color:var(--mu);font-size:12.5px;font-weight:700;padding:6px 2px;cursor:pointer}.zgw .zb{opacity:.85;margin-top:6px}
 /* dalej po przegranym zakładzie (1.16.0): stan modelu teraz + następny krok */
 .zb .zc{margin-top:7px;padding:7px 8px;border-radius:9px;background:var(--card);border:1px dashed #f2c230;font-size:13px;cursor:default}
-.zb .zc .stan{font-size:12px}
+.zb .zc .stan{font-size:12px}.zb .zc .wcz{background:#1f8a4c;color:#fff;border-radius:5px;padding:0 5px}.zb .zc .lcz{background:#b3261e;color:#fff;border-radius:5px;padding:0 5px}
 .zb .zcf{display:grid;grid-template-columns:1.3fr .7fr 1fr;gap:5px;margin-top:6px}.zb .zcf label{display:flex;flex-direction:column;gap:2px;font-size:11px;color:var(--mu)}
 .zb .zcf input{width:100%;background:var(--pan);border:1px solid var(--bd);color:var(--tx);border-radius:7px;padding:6px;font-size:15px;font-weight:800}
 [data-theme=day] .zb .zcf input{background:#fff}
@@ -282,7 +282,7 @@ table.mt td.s.zt,.mtl .s.zt{outline:2px solid #fff;outline-offset:0}[data-theme=
 <script src="silnik.js?v=1.29.0"></script>
 <script>
 "use strict";
-const APP_VER = '1.39.2';
+const APP_VER = '1.39.3';
 // kody wspólne z RAZEM / SZUKAJ / MOJE: baza = seed z aplikacji MOJE (ten sam adres) + kody dopisane w telefonie. ZESZYT tylko czyta.
 // Na razie tylko TRÓJKA (T50). PIKOFF (T60) ma w zeszycie inny układ — dojdzie później.
 const TABS = {
@@ -454,14 +454,29 @@ function zakModel(z) {   // model zakładu (z listy modeli; usunięty z listy �
   const t = S.t, k = `${S.codes[t].length}:${JSON.stringify(z.m)}`; S.zakM = S.zakM || {};
   return S.zakM[k] || (S.zakM[k] = liczModel(S.codes[t], S.book[t], modDef(z.m)));
 }
-function zakDalej(z, ost) {   // ostatni zakład modelu przegrany → co model robi teraz i formularz następnego kroku (Nr, krok, stawka ×2 jak progresja)
+function zakDalej(z, ost) {   // ostatni zakład modelu przegrany → co dalej z grą, w której był (1.39.3: jak MOJE → ZAKŁADY → 📓 ZESZYT)
+  // gra zakładu trwa (krok do limitu) → formularz kolejnego kroku (Nr, krok, stawka ×2 jak progresja); gra skończona (WIN / LOST) albo zakład poza grą
+  // → tylko wynik tej gry, bez formularza (dawniej „Dalej” pokazywało stan modelu teraz — np. 1. krok nowej gry po kilku tygodniach i 1 zł)
   if (z.res !== 'lost' || ost[z.mid] !== z) return '';
-  const M = zakModel(z), T = M && M.teraz; if (!T) return '';
-  const graj = T.gra && T.s <= M.limit, krok = graj ? T.s : z.krok + 1, zl0 = Math.max(1, Math.round(z.zl * (STAWKI[krok - 1] || 0) / (STAWKI[z.krok - 1] || 1)));
-  return `<div class="zc"><div>➡ Dalej: ${modTeraz(M)}</div>${graj ? `<div class="zcf"><label>Nr wiersza<input id="zcNr-${z.i}" type="number" inputmode="numeric" value="${T.nr}"></label>`
+  const M = zakModel(z), T = M && M.teraz; if (!M) return '';
+  const B = S.book[S.t], L = M.limit, nrK = key => { const [k, p, r] = key.split('.').map(Number), w = B.cards[k] && B.cards[k].parts[p] && B.cards[k].parts[p][r - 1]; return w ? w.nr : 0; };
+  const nrS = (pol, s) => { for (const q of pol) for (const o of q.rs) if (o.s.includes(s)) return nrK(o.key); return 0; };   // Nr wiersza kroku s w grze
+  const start = g => { const P = B.cards[g.sk] && B.cards[g.sk].parts[g.sp]; return P && P[0] ? P[0].nr : 0; };
+  const usu = !S.modAll[z.mid] ? ' · <b>🗑 model usunięty z listy</b>' : '', box = tx => `<div class="zc"><div>${tx}</div></div>`;
+  const g = M.gry.find(g => nrK(`${g.k}.${g.p}.${g.r}`) >= z.nr);   // pierwsza gra, która skończyła się po zakładzie
+  if (g && start(g) <= z.nr) { const end = nrK(`${g.k}.${g.p}.${g.r}`);
+    return box(g.s <= L ? `✅ Gra tego zakładu skończona: ${WCZ(`WIN k${g.s}`)} · ${nb(`Nr ${fmt(end)}`)}. Kolejnego kroku nie ma — nowa gra modelu to nowy zakład (przytrzymaj model → 💰 Zapisz zakład).${usu}`
+      : `✖ Gra tego zakładu skończona: ${LCZ(`LOST k${L}`)}${nrS(g.pol, L) ? ` · ${nb(`Nr ${fmt(nrS(g.pol, L))}`)}` : ''} (za limitem do WIN k${g.s}, ${nb(`Nr ${fmt(end)}`)}). Kolejnego kroku nie ma.${usu}`); }
+  const G = M.otw, wTej = G && T && T.gra && start({ sk: G.sk, sp: G.sp }) <= z.nr;   // zakład w grze, która trwa
+  if (!wTej) return box(`Po tym zakładzie model nie zagrał w tej grze (zakład poza grą modelu) — kolejnego kroku nie ma.${usu}`);
+  if (T.s > L) { const ln = nrS([...G.pol, { rs: T.rs || [] }], L); return box(`✖ ${LCZ(`LOST k${L}`)}${ln ? ` · ${nb(`Nr ${fmt(ln)}`)}` : ''} — gra za limitem (teraz k${T.s}, nie gramy), kolejnego kroku nie ma.${usu}`); }
+  if (usu) return box(`➡ Gra trwa: ${modTeraz(M)}${usu} — kolejnego kroku nie pokazuję.`);
+  const krok = T.s, zl0 = Math.max(1, Math.round(z.zl * (STAWKI[krok - 1] || 0) / (STAWKI[z.krok - 1] || 1)));
+  return `<div class="zc"><div>➡ Dalej: ${modTeraz(M)}</div><div class="zcf"><label>Nr wiersza<input id="zcNr-${z.i}" type="number" inputmode="numeric" value="${T.nr}"></label>`
     + `<label>krok<input id="zcK-${z.i}" type="number" inputmode="numeric" min="1" value="${krok}"></label><label>postawione zł<input id="zcZl-${z.i}" type="number" inputmode="numeric" min="1" value="${zl0}"></label>`
-    + `<button data-zcont="${z.i}">💰 Postaw kolejny krok — k${krok}</button></div>` : `<div class="mu">Kolejny zakład pojawi się tu, gdy model wejdzie do gry.</div>`}</div>`;
+    + `<button data-zcont="${z.i}">💰 Postaw kolejny krok — k${krok}</button></div></div>`;
 }
+const WCZ = t => `<b class="wcz">${t}</b>`, LCZ = t => `<b class="lcz">${t}</b>`;   // WIN / LOST w opisie gry zakładu
 function zakTab() {   // zakładka 💰 Zakłady: wynik, czekające na wynik, rozliczone
   const t = S.t, A = zakGet().map((z, i) => ({ ...z, i, res: zakRes(z), val: zakVal(z) })), done = A.filter(z => z.res !== 'pend');
   const d0 = new Date().setHours(0, 0, 0, 0), sum = L => L.reduce((a, z) => a + z.val, 0);
