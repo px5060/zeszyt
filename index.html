@@ -113,8 +113,8 @@ table.mt td.s,.mtl .s{height:32px;text-align:center;border-radius:5px;background
 .mt .s.c,.mtl .s.c{font-size:14px;font-weight:900;position:relative}.mt .s.c.now,.mtl .s.c.now{background:#c97a45;color:#fff;box-shadow:0 0 0 2px #fff inset}.mt .s.c.soon,.mtl .s.c.soon{background:#FFD700;color:#000}.mt .s.c.wait,.mtl .s.c.wait{background:#2c5d9e;color:#fff}.s.c sub{position:absolute;right:2px;bottom:2px;font-size:8.5px;font-weight:800;line-height:1}
 table.mt td.l{border-radius:5px;background:var(--mtc);text-align:center;font-size:9.5px;font-weight:900}table.mt td.l.lo,.mtl .lo{background:#b3261e;color:#fff;border-radius:5px;padding:1px 3px;font-weight:900;font-size:9.5px}
 table.mt tr.sec td{padding:8px 4px 3px;font-size:12px;font-weight:800;color:#e0483e}table.mt tr.sec td i{font-style:normal;background:var(--card);border-radius:8px;padding:0 6px;margin-left:4px;color:var(--tx)}
-table.mt td.m.plo,.mtl .plo{border:2px solid transparent;border-image:repeating-linear-gradient(-45deg,#a8423a 0 6px,#e8e2e2 6px 12px) 2}table.mt td.m.fio{box-shadow:inset 0 0 0 2px #a560d8;background:rgba(165,96,216,.14)}table.mt td.m.plo.fio{box-shadow:inset 0 0 0 2px #a560d8}
-.mtl{margin-top:6px;font-size:11.5px;line-height:2;color:var(--mu)}.mtl .s{display:inline-block;width:24px;height:22px;line-height:22px;vertical-align:middle}.mtl .s.c{font-size:12px}.mtl .plo{padding:0 4px;border-radius:4px}
+table.mt td.m.plo,.mtl .plo{box-shadow:inset 4px 0 0 #c0392b}table.mt td.m.fio{box-shadow:inset 0 0 0 2px #a560d8;background:rgba(165,96,216,.14)}table.mt td.m.plo.fio{box-shadow:inset 4px 0 0 #c0392b,inset 0 0 0 2px #a560d8}
+.mtl{margin-top:6px;font-size:11.5px;line-height:2;color:var(--mu)}.mtl .s{display:inline-block;width:24px;height:22px;line-height:22px;vertical-align:middle}.mtl .s.c{font-size:12px}.mtl .plo{padding:0 4px 0 8px;border-radius:4px}
 table.mt td.s.zt,.mtl .s.zt{outline:2px solid #fff;outline-offset:0}[data-theme=day] table.mt td.s.zt,[data-theme=day] .mtl .s.zt{outline-color:#161a22}.mtl .s.zt+.s.zt{margin-left:5px}
 .ztabs{display:flex;gap:6px;margin:0 0 8px}.ztabs button{flex:1;background:var(--card);border:1px solid var(--bd);color:var(--tx);border-radius:10px;padding:9px;font-size:14.5px;font-weight:800}
 .ztabs button.on{background:var(--or);border-color:var(--or);color:#fff}
@@ -282,7 +282,7 @@ table.mt td.s.zt,.mtl .s.zt{outline:2px solid #fff;outline-offset:0}[data-theme=
 <script src="silnik.js?v=1.29.0"></script>
 <script>
 "use strict";
-const APP_VER = '1.39.4';
+const APP_VER = '1.39.5';
 // kody wspólne z RAZEM / SZUKAJ / MOJE: baza = seed z aplikacji MOJE (ten sam adres) + kody dopisane w telefonie. ZESZYT tylko czyta.
 // Na razie tylko TRÓJKA (T50). PIKOFF (T60) ma w zeszycie inny układ — dojdzie później.
 const TABS = {
@@ -639,7 +639,7 @@ function modTabela(ML) {   // 📊 MOJE MODELE (jak tabela w MOJE): wiersz = mod
     return `<tr data-act="stat" data-id="${o.M.id}"><td class="m${o.s === 'lost' ? ' plo' : ''}${ocFio(o.M) ? ' fio' : ''}"><b${ocFio(o.M) ? ' class="fiot"' : ''}>${o.M.nazwa}</b><span>${sub}</span></td>${c}<td class="l${o.ov ? ' lo' : ''}">${o.ov ? 'LOST' : ''}</td></tr>`; };
   let th = '<th class="m">model</th>'; for (let j = 1; j <= nc; j++) th += `<th>k${j}</th>`;
   return `<div class="mtw"><table class="mt"><tr>${th}<th class="l">LOST</th></tr>${A.map(row).join('')}${B.length ? `<tr class="sec"><td colspan="${nc + 2}">🟥 PO LOST <i>${B.length}</i></td></tr>${B.map(row).join('')}` : ''}</table>`
-    + `<div class="mtl"><span class="s c now">T</span> gra teraz <span class="s c soon">H<sub>2</sub></span> za chwilę (za 2 w.) <span class="s c wait">C</span> czeka (bez gry albo 1. krok) · <span class="s x">✗</span> przegrany krok <span class="lo">LOST</span> za limitem (po BUST) · <span class="s c now zt">T</span><span class="s x zt">✗</span> w obwódce — 💰 zakład na tym kroku · <span class="plo">biało-czerwona ramka</span> — po LOST · dotknij wiersza — 📊 Statystyki</div></div>`;
+    + `<div class="mtl"><span class="s c now">T</span> gra teraz <span class="s c soon">H<sub>2</sub></span> za chwilę (za 2 w.) <span class="s c wait">C</span> czeka (bez gry albo 1. krok) · <span class="s x">✗</span> przegrany krok <span class="lo">LOST</span> za limitem (po BUST) · <span class="s c now zt">T</span><span class="s x zt">✗</span> w obwódce — 💰 zakład na tym kroku · <span class="plo">czerwony pasek</span> — po LOST · dotknij wiersza — 📊 Statystyki</div></div>`;
 }
 
 // ===== CO BYŁO PO TAKIM WYNIKU (od 1.11.8, jak w MOJE): wynik gry = WIN n albo LOST (dłuższa niż limit) — następna gra modelu w całej historii
