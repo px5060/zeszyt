@@ -513,3 +513,8 @@ Zapisuje reguły i ustalenia z rozmów, żeby przetrwały nowe sesje.
   - gra w toku do limitu — „➡ Dalej” z formularzem jak dotąd (Nr, krok, kwota ×2 jak progresja od Twojej stawki);
   - model usunięty z listy — dopisek „🗑 model usunięty z listy” i bez formularza.
 - Nowa gra modelu = nowy zakład (przytrzymaj model → 💰 Zapisz zakład albo MOJE → ZAKŁADY → 📓 ZESZYT).
+
+## Po LOST-cie w tabeli: biało-czerwona ramka (1.39.4) — ZESZYT T50 i T60
+- Prośba użytkownika (MOJE 1.82.4): czerwone tło tylko modele czerwone (po LOST-cie, najwięcej wygranych k1–k5), pozostałe po LOST-cie — bez tła, z biało-czerwoną
+  ramką. W ZESZYCIE modeli czerwonych nie ma, więc nazwa modelu PO LOST w tabeli 📊 MOJE MODELE ma biało-czerwoną ramkę (jak wiersze w sekcji 🟥 PO LOST)
+  zamiast czerwonej obwódki z 1.39.2; legenda „biało-czerwona ramka — po LOST”.
