@@ -12,6 +12,7 @@ Licznik setek kodów (Nr w tabeli TRÓJKA: 1 … 99, 00, 1 …) przy prawej kraw
 - ＋ Dopisz kod (− / +) → kod trafia do wszystkich aplikacji; „nr karty” + Idź → przejście do karty.
 - Dotknięcie wiersza → mecz (skróty drużyn, np. PAO-RAD); Enter = następny wiersz. Przy wpisanym meczu: „⤒ Dodaj mecz przed” / „⤓ Dodaj mecz po” — wstawia pusty wiersz, dalsze mecze zjeżdżają o jeden w dół (1.38.0); „Usuń mecz” — podciąga je do góry. Własne dane ZESZYTU tylko pod kluczami `zeszyt_…`.
 - Kartka zawsze w kolorach zeszytu (biała, niebieska kratka, czarny tusz, czerwone linie).
+- Dwa palce: rozsuń — powiększenie, zsuń — z powrotem normalnie (1.39.6); przy powiększeniu jeden palec przesuwa obraz, karta się nie przewraca.
 - Na górze pasek przycisków do pozostałych aplikacji (jak w MOJE) + ZESZYT.
 - **Modele pod kartą w sekcjach jak w MOJE** (1.39.0): 🟧 GRAJ TERAZ (krok od 2. na następnym wierszu), 🟨 ZA CHWILĘ, 🟦 CZEKAJĄ (bez gry i modele na 1. kroku),
   🟥 PO LOST i 📊 MOJE MODELE (tabela kroków k1…k10: ✗ / T / H / C / LOST; 💰 zakład — kratka kroku w obwódce, 1.39.1; dotknięcie — Statystyki); każda sekcja zwijana. Dotknij modelu — jego wiersze na kartach, przytrzymaj — opis z zakładem, Statystykami i Prześledź (fioletowy start, czerwone kroki

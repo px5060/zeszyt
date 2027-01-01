@@ -38,7 +38,7 @@ main{padding:10px 12px 40px;max-width:760px;margin:0 auto}
 .err{background:#5a1f1f;border:1px solid #a8423a;color:#fff;border-radius:10px;padding:10px 12px;margin-bottom:8px}
 
 /* karta z zeszytu: wiersz = 1 kratka (--sq), 2 połowy × 10 kratek, spirala po prawej; karty przewracają się wokół spirali */
-.stage{position:relative;perspective:1600px;touch-action:pan-y;user-select:none;-webkit-user-select:none;margin-top:4px}
+.zoom .stage{touch-action:auto}.stage{position:relative;perspective:1600px;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;margin-top:4px}
 .paper{position:absolute;top:0;left:calc((100% - var(--sq)*22)/2);width:calc(var(--sq)*22);height:calc(var(--sq)*33);
   background-color:var(--paper);border-radius:8px 3px 3px 8px;box-shadow:0 2px 10px #0006;color:var(--ink);
   background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
@@ -280,7 +280,7 @@ table.mt td.s.zt,.mtl .s.zt{outline:2px solid #fff;outline-offset:0}[data-theme=
   <!-- modele pod zeszytem (od 1.23.0): najpierw karta z kodami, niżej wyszukiwarka i lista modeli -->
   <div class="szm"><input id="szIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="znajdź model, np. x1x 3-6-21 K9"><button id="szB">🔎 Pokaż</button></div><div id="szInfo" class="szi"></div>
   <div id="mod"></div>
-  <div class="hint">Przeciągnij kartę palcem w lewo — następna, w prawo — poprzednia. Dotknij wiersza — wpiszesz mecz (Enter = następny wiersz). Wiersz ze strzałką ▸ albo „＋ Dopisz kod” — nowy kod − / +. Modele pod kartą w sekcjach jak w MOJE: 🟧 GRAJ TERAZ, 🟨 ZA CHWILĘ, 🟦 CZEKAJĄ (też modele na 1. kroku), 🟥 PO LOST i 📊 MOJE MODELE (tabela kroków) — dotknij modelu, pokaże się na kartach (można kilka); przytrzymaj — zakład, Statystyki, Prześledź; zwinięta sekcja — jej modele bez oznaczeń. Kwadracik żółty = czekaj, miga = graj (od 2. kroku). Gdy model GRA — „💰 Zapisz zakład” w jego opisie (przytrzymaj model); wszystkie w „💰 Zakłady”.</div>
+  <div class="hint">Przeciągnij kartę palcem w lewo — następna, w prawo — poprzednia. Dwa palce: rozsuń — powiększenie, zsuń — z powrotem normalnie. Dotknij wiersza — wpiszesz mecz (Enter = następny wiersz). Wiersz ze strzałką ▸ albo „＋ Dopisz kod” — nowy kod − / +. Modele pod kartą w sekcjach jak w MOJE: 🟧 GRAJ TERAZ, 🟨 ZA CHWILĘ, 🟦 CZEKAJĄ (też modele na 1. kroku), 🟥 PO LOST i 📊 MOJE MODELE (tabela kroków) — dotknij modelu, pokaże się na kartach (można kilka); przytrzymaj — zakład, Statystyki, Prześledź; zwinięta sekcja — jej modele bez oznaczeń. Kwadracik żółty = czekaj, miga = graj (od 2. kroku). Gdy model GRA — „💰 Zapisz zakład” w jego opisie (przytrzymaj model); wszystkie w „💰 Zakłady”.</div>
   </div>
   <div id="tB" hidden></div>
 </main>
@@ -288,7 +288,7 @@ table.mt td.s.zt,.mtl .s.zt{outline:2px solid #fff;outline-offset:0}[data-theme=
 <script src="silnik60.js?v=1.29.0"></script>
 <script>
 "use strict";
-const APP_VER = '1.39.5';
+const APP_VER = '1.39.6';
 // kody wspólne z RAZEM / SZUKAJ / MOJE: baza = seed z aplikacji MOJE (ten sam adres) + kody dopisane w telefonie. ZESZYT tylko czyta.
 // ZESZYT T60 (od 1.11.0): ta sama strona co ZESZYT T50, tylko tabela T60 — strony po 30 wierszy (3 × 10), silnik w silnik60.js.
 // Własne dane T60 pod osobnymi kluczami zeszyt_…60 / zeszyt_v1_notes_t60 (modele te same co w SZUKAJ T60: zeszyt_v1_modele60).
@@ -915,7 +915,7 @@ $('mod').addEventListener('click', e => {
 { const el = $('mod'); let lp = null;
   const stop = () => { if (lp) clearTimeout(lp.t); lp = null; };
   el.addEventListener('pointerdown', e => {
-    S.lpSkip = false; stop();
+    S.lpSkip = false; stop(); if (PTR.size > 1) return;   // dwa palce (powiększanie) — nie przytrzymanie
     const mi = e.target.closest('.mi[data-id]'); if (!mi || e.target.closest('a,button') || e.button > 0) return;
     const id = mi.dataset.id;
     lp = { x: e.clientX, y: e.clientY, t: setTimeout(() => {
@@ -1076,16 +1076,23 @@ $('goB').onclick = goCard;
 $('goIn').onkeydown = e => { if (e.key === 'Enter') goCard(); };
 $('cardT').onclick = () => $('goIn').focus();
 $('addB').onclick = () => addCodeSheet();
+// 1.39.6: dwa palce — rozsuń: powiększenie, zsuń: z powrotem do normalnego (zoom przeglądarki). Na karcie gest dwoma palcami nie przewraca karty
+// ani nie włącza przytrzymania; przy powiększeniu jeden palec przesuwa obraz (karta nie przewraca się — wróć do normalnego i machnij jak dotąd)
+const PTR = new Set(), ZOOM = () => !!(window.visualViewport && visualViewport.scale > 1.02);
+document.addEventListener('pointerdown', e => PTR.add(e.pointerId), true);
+['pointerup', 'pointercancel'].forEach(ev => document.addEventListener(ev, e => PTR.delete(e.pointerId), true));
+if (window.visualViewport) visualViewport.addEventListener('resize', () => document.documentElement.classList.toggle('zoom', ZOOM()));
 { const st = $('card'); let d = null, noClick = 0, lpC = null, lpSk = false;   // 1.35.0: lpC — przytrzymanie karty (progresje od Claude)
   const lpStop = () => { if (lpC) clearTimeout(lpC.t); lpC = null; };
-  st.addEventListener('pointerdown', e => { lpStop(); lpSk = false; if (FL || (e.pointerType === 'mouse' && e.button)) return;
+  st.addEventListener('pointerdown', e => { lpStop(); lpSk = false; if (FL || PTR.size > 1 || (e.pointerType === 'mouse' && e.button)) return;
     lpC = { x: e.clientX, y: e.clientY, t: setTimeout(() => { lpC = null; lpSk = true; d = null;
       const on = !progOn(); progSet(on); try { navigator.vibrate && navigator.vibrate(25); } catch (er) {}
       render(); if (on) progPobierz(true); }, 600) }; });
   st.addEventListener('pointermove', e => { if (lpC && Math.hypot(e.clientX - lpC.x, e.clientY - lpC.y) > 10) lpStop(); });
   ['pointerup', 'pointercancel'].forEach(ev => st.addEventListener(ev, lpStop));
   st.addEventListener('contextmenu', e => e.preventDefault());   // przeciąganie palcem (i myszką): karta przewraca się za palcem
-  st.addEventListener('pointerdown', e => { if (PODGLAD || FL || (e.pointerType === 'mouse' && e.button)) return; d = { id: e.pointerId, x: e.clientX, y: e.clientY, on: false, p: 0, v: 0, x1: e.clientX, t1: e.timeStamp }; });
+  st.addEventListener('pointerdown', e => { if (PTR.size > 1 || ZOOM()) { if (d && d.on) flipEnd(d.p, false); d = null; return; }   // drugi palec albo powiększenie — bez przewracania
+    if (PODGLAD || FL || (e.pointerType === 'mouse' && e.button)) return; d = { id: e.pointerId, x: e.clientX, y: e.clientY, on: false, p: 0, v: 0, x1: e.clientX, t1: e.timeStamp }; });
   st.addEventListener('pointermove', e => {
     if (!d || e.pointerId !== d.id) return;
     const dx = e.clientX - d.x, dy = e.clientY - d.y;
@@ -1111,6 +1118,7 @@ document.addEventListener('keydown', e => { if (document.querySelector('.ov')) r
 let szer = window.innerWidth;
 window.addEventListener('resize', () => {
   const a = document.activeElement; if (a && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName)) return;   // trwa wpisywanie — nie ruszamy
+  if (ZOOM()) return;   // 1.39.6: powiększenie dwoma palcami — nie przerysowujemy
   if (Math.abs(window.innerWidth - szer) < 40) return; szer = window.innerWidth; if (!FL && S.book[S.t]) render(); });
 $('szB').onclick = znajdzModel;   // 🔎 znajdź model po wpisaniu
 $('szIn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('szIn').blur(); znajdzModel(); } });
