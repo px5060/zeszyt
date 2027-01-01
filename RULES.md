@@ -523,3 +523,10 @@ Zapisuje reguły i ustalenia z rozmów, żeby przetrwały nowe sesje.
 - Jak MOJE 1.82.5 (prośba użytkownika — jedno oznaczenie LOST): w tabeli 📊 MOJE MODELE nazwa modelu PO LOST ma **cienki czerwony pasek po lewej**
   (`inset 4px 0 0 #c0392b`, jak tabele w MOJE) zamiast biało-czerwonej ramki z 1.39.4; legenda „czerwony pasek — po LOST”. Wiersze w sekcji 🟥 PO LOST mają nadal
   biało-czerwoną ramkę (jak karty w zakładce LOST w MOJE). Czerwonego tła (modele czerwone w MOJE) w ZESZYCIE nie ma.
+
+## Powiększanie dwoma palcami (1.39.6) — ZESZYT T50 i T60
+- Prośba użytkownika: rozsunięcie dwóch palców powiększa obraz, zsunięcie wraca do normalnego. Zoom przeglądarki (viewport go dopuszcza); przeszkadzało
+  `touch-action:pan-y` na karcie (`.stage`), więc na karcie nie dało się powiększać — teraz `pan-y pinch-zoom`.
+- Gest dwoma palcami na karcie nie przewraca karty i nie włącza przytrzymania (progresje); przytrzymanie modelu na liście też nie (licznik palców `PTR`).
+- Przy powiększeniu (`visualViewport.scale > 1`, klasa `zoom` na `<html>`, karta `touch-action:auto`) jeden palec przesuwa obraz — karta się nie przewraca;
+  po zsunięciu palców (normalny rozmiar) przewracanie jak dotąd. Przy powiększeniu strona nie przerysowuje się na `resize`. Podpowiedź pod kartą.
