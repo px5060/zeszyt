@@ -530,3 +530,8 @@ Zapisuje reguły i ustalenia z rozmów, żeby przetrwały nowe sesje.
 - Gest dwoma palcami na karcie nie przewraca karty i nie włącza przytrzymania (progresje); przytrzymanie modelu na liście też nie (licznik palców `PTR`).
 - Przy powiększeniu (`visualViewport.scale > 1`, klasa `zoom` na `<html>`, karta `touch-action:auto`) jeden palec przesuwa obraz — karta się nie przewraca;
   po zsunięciu palców (normalny rozmiar) przewracanie jak dotąd. Przy powiększeniu strona nie przerysowuje się na `resize`. Podpowiedź pod kartą.
+
+## 🟣 Model fioletowy tylko na jedną grę (1.39.7) — ZESZYT T50 i T60
+- Prośba użytkownika: model wskazany przez Claude (ocena z polem `fiolet`) jest fioletowy tylko dla gry, która trwała przy ocenie (`kody_do`).
+  Gdy ta gra się skończy (WIN albo LOST), model traci fioletowy kolor (ramka, tło, nazwa) i zostaje na liście — następna gra ma inną historię.
+- `ocFioKon`: gra z `S.modAll[id].gry`, której ostatni wiersz (Nr z kart `S.book`) jest po Nr oceny → koniec koloru. Tak samo liczy MOJE 1.82.6.
