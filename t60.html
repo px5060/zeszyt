@@ -288,7 +288,7 @@ table.mt td.s.zt,.mtl .s.zt{outline:2px solid #fff;outline-offset:0}[data-theme=
 <script src="silnik60.js?v=1.29.0"></script>
 <script>
 "use strict";
-const APP_VER = '1.39.6';
+const APP_VER = '1.39.7';
 // kody wspólne z RAZEM / SZUKAJ / MOJE: baza = seed z aplikacji MOJE (ten sam adres) + kody dopisane w telefonie. ZESZYT tylko czyta.
 // ZESZYT T60 (od 1.11.0): ta sama strona co ZESZYT T50, tylko tabela T60 — strony po 30 wierszy (3 × 10), silnik w silnik60.js.
 // Własne dane T60 pod osobnymi kluczami zeszyt_…60 / zeszyt_v1_notes_t60 (modele te same co w SZUKAJ T60: zeszyt_v1_modele60).
@@ -537,7 +537,15 @@ function ocModelu(M) {   // najnowsza ocena tego modelu albo null
       const p = _ocM.get(o.id); if (!p || String(o.data || '') >= String(p.data || '')) _ocM.set(o.id, o); } }
   return _ocM.get(ocId(M)) || null;
 }
-const ocFio = M => { const o = ocModelu(M); return !!(o && o.fiolet); };   // 1.37.0: model wskazany przez Claude (🟣 w MOJE → OCENY) — fioletowa ramka i nazwa
+// 1.39.7 (prośba użytkownika): fioletowy tylko na tę jedną grę, która trwała, gdy Claude go wskazał (ocena: kody_do) — po jej końcu (WIN albo LOST)
+// model traci kolor i zostaje na liście (następna gra ma już inną historię po ostatnim kroku)
+function ocFioKon(M, o) {
+  const t = S.t, R = S.modAll && S.modAll[M.id], B = S.book[t], T0 = o.kody_do && o.kody_do[t]; if (!R || !B || !T0) return false;
+  const n = S.codes[t].length, nrs = key => { const [k, p, r] = String(key).split('.').map(Number), c = B.cards[k], row = c && c.parts[p] && c.parts[p][r - 1];
+    return row ? [...(row.pre || []), ...(row.nr ? [row.nr] : []), ...(row.dop || [])].filter(x => x <= n) : []; };
+  return (R.gry || []).some(g => Math.max(0, ...(g.pol || []).flatMap(h => (h.rs || []).flatMap(x => nrs(x.key)))) > T0);
+}
+const ocFio = M => { const o = ocModelu(M); return !!(o && o.fiolet && !ocFioKon(M, o)); };   // 1.37.0: model wskazany przez Claude (🟣 w MOJE → OCENY) — fioletowa ramka i nazwa
 const ocTag = M => { const o = ocModelu(M); return o ? `<span class="clt" style="color:${OCW[o.werdykt]}" title="ocena Claude — decyzja w MOJE → OCENY">🔍 ${esc(o.werdykt)}</span>` : ''; };
 function ocPanel(M) {   // w opisie modelu: werdykt, krótko i „Cała ocena” (sekcje) — bez przycisków
   const o = ocModelu(M); if (!o) return '';
